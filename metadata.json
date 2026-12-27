@@ -1,0 +1,6 @@
+{
+  "name": "Foliar Frames",
+  "description": "Custom wood-framed canvas wall art crafted in Kampala. Fair price, any size, made fast, pay when you love it.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

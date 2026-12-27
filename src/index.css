@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: #FFFFFF;
+  --color-surface: #F8F8F8;
+  --color-gallery-border: #EAEAEA;
+  --color-ink: #111111;
+  --color-ink-muted: #666666;
+  --color-foliar-magenta: #E8109F;
+  --color-foliar-teal: #0FA89B;
+  --color-foliar-orange: #F2780C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #111111;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
+}
+
+.foliar-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #E8109F 0%,
+    #F0156E 18%,
+    #F2780C 38%,
+    #F5B50F 56%,
+    #0FA89B 76%,
+    #9C14C0 100%
+  );
+}
+
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Range Sliders — All-White Gallery */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: #DFDFDF;
+  outline: none;
+  border-radius: 1px;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #111111;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.22);
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #111111;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.22);
+  cursor: pointer;
+}
+
+/* Subtle idle pendulum sway keyframes for reduced-JS fallback and crisp compositor performance */
+@keyframes gallery-sway {
+  0%, 100% {
+    transform: rotateZ(calc(var(--sway-amp, 1deg) * -1)) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotateZ(var(--sway-amp, 1deg)) translate3d(0, 4px, 0);
+  }
+}
+
+.hanging-sway {
+  transform-origin: 50% 0%;
+  animation: gallery-sway var(--sway-dur, 6.5s) ease-in-out var(--sway-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanging-sway {
+    animation: none;
+  }
+}
+
+/* Subtle braided steel gallery wire texture */
+.gallery-wire {
+  width: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.26) 0%,
+    rgba(17, 17, 17, 0.5) 50%,
+    rgba(17, 17, 17, 0.18) 100%
+  );
+}
